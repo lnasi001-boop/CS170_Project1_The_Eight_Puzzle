@@ -5,7 +5,7 @@ class TreeNode:
 
     def __init__(self, treeNode_current_state, treeNode_g_n, treeNode_h_n, treeNode_parent):
         self.treeNode_current_state = treeNode_current_state  
-        self.treeNode_g_n = treeNode_g_n  
+        self.treeNode_g_n = treeNode_g_n  # depth
         self.treeNode_h_n = treeNode_h_n
         self.treeNode_parent = treeNode_parent
         

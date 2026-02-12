@@ -21,6 +21,8 @@ Prof slides BlindSearch P2, page #6
 
 '''
 
+# from Prof report 
+# "Recall that Uniform Cost Search is just A* with h(n) hardcoded to equal zero."
 
 def uniform_cost(curr_state, goal_state):
     return 0

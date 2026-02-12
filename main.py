@@ -8,7 +8,8 @@
 
 
 import TreeNode
-import heapq as min_heap_esque_queue 
+import heapq as heap_que
+import problem 
 
 
 
@@ -57,10 +58,10 @@ def main():
     
     if puzzle_mode == "1":
         #select_and_init_algorithm(init_default_puzzle_mode())
-         print("OPTION 1 SELECTED - DEFUALT/PRE-BUILT PUZZLE " + '\n')
+         print("************ OPTION 1 SELECTED - DEFAULT/PRE-BUILT PUZZLE ************" + '\n')
     
     if puzzle_mode == "2": 
-        print("OPTION 2 SELECTED - CUSTOM PUZZLE " + '\n')
+        print("************ OPTION 2 SELECTED - CUSTOM PUZZLE ************ " + '\n')
         print("Enter your puzzle, using a zero to represent the blank. " +
         "Please only enter valid 8-puzzles. Enter the puzzle demilimiting " +
         "the numbers with a space. RET only when finished." + '\n')
@@ -80,19 +81,98 @@ def main():
             puzzle_row_three[i] = int(puzzle_row_three[i])
         
         user_puzzle = [puzzle_row_one, puzzle_row_two, puzzle_row_three]
-        select_and_init_algorithm(user_puzzle)
+
+        algorithm = input("Select algorithm. " + '\n'
+                    "(1) for Uniform Cost Search, " + '\n'
+                    "(2) for the Misplaced Tile Heuristic, " + '\n'
+                    "(3) the Manhattan Distance Heuristic." + '\n')
+
+        general_search(user_puzzle, eight_goal_state, algorithm)
         
     return
 
-def select_and_init_algorithm(puzzle):
-    algorithm = input("Select algorithm. " + '\n'
-                    "(1) for Uniform Cost Search, " + '\n'
-                    "(2) for the Misplaced Tile Heuristic, " + '\n'
-                    "or (3) the Manhattan Distance Heuristic." + '\n')
-    if algorithm == "1":
-        uniform_cost_search(puzzle, 0)
-    if algorithm == "2":
-        uniform_cost_search(puzzle, 1)
+
+
+
+
+def general_search(firstState, finishState, algorithmNumber):
+
+    # create starting node 
+    startingNode = TreeNode.TreeNode(firstState, 0, 0, None)
+
+    # create q and start pushing nodes 
+    q_arr = []
+    heap_que.heappush(q_arr, startingNode)
+
+    # keep track of visisted states
+    visited_states_arr = []
+
+    num_of_nodes_expanded = 0
+    max_que_size = 0
+
+    while True: 
+        # if q is empty, print fail
+        if len(q_arr) == 0:
+            print("failure")
+            return None
+        
+        # pop cheapest node [in front ]
+        cheapest_node = heap_que.heappop(q_arr)
+        cheapest_node_tuple = cheapest_node.convert_2D_array_to_tuple()
+
+        # check if poped node is visited
+        if cheapest_node_tuple in visited_states_arr: 
+            continue
+
+        visited_states_arr.append(cheapest_node_tuple)
+            
+
+        # if that node matches goal -> we're done 
+        if problem.goal_test(cheapest_node.treeNode_current_state, finishState):
+            print("Goal reached!" + "\n")
+            print("Nodes expanded:", num_of_nodes_expanded)
+            print("Max queue size:", max_que_size)
+            return cheapest_node
+        
+        # ELSE IF NOT FOUND: 
+        #expand node/screenshot --> get more children 
+        allChildrenOfCurrentState = problem.expand(cheapest_node.treeNode_current_state)
+
+
+        # for each child, if child is not visited, calcualte h(n) and push into que 
+        for c in allChildrenOfCurrentState:
+            # convt from 2d -> tuple
+
+            # BE
+            tuple_converted_arr = []
+            
+            tempChild = TreeNode.TreeNode(c, 0, 0, None)
+            child = tempChild.convert_2D_array_to_tuple()
+
+            if child not in visited_states_arr:
+                if algorithmNumber == "1": 
+                    #Uniform Cost Search 
+                    
+                
+                elif algorithmNumber == "2": 
+                    #Misplaced Tile Heuristic,
+
+                elif algorithmNumber == "3": 
+                    #Manhattan Distance Heuristic
+
+
+
+
+
+
+
+       
+
+
+
+
+
+    
 
 
 def init_default_puzzle_mode():
@@ -117,51 +197,6 @@ def init_default_puzzle_mode():
         print("Difficulty of level 5 'Impossible' selected.")
         return impossible
 
-'''
-def print_puzzle(puzzle):
-    for i in range(0, 3):
-        print(puzzle[i])
-        print('\n')
-        
-    accusantium = doloremque(laudantium)
-    print(totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi)
-
-
-def de architecto beatae vitae dicta sunt explicabo.
-max(voluptatem sequi, This examples show that if the input is enim ipsam voluptatem quia volupta
-
-
-
-
-
-
-def uniform_cost_search(puzzle, heuristic):
-    starting_node = TreeNode.TreeNode(None, puzzle, 0, 0)
-    working_queue = []
-    repeated_states = dict()
-    min_heap_esque_queue.heappush(working_queue, starting_node)
-    num_nodes_expanded = 0
-    max_queue_size = 0
-    repeated_states[starting_node.board_to_tuple()] = "This is the parent board"
-    stack_to_print = [] # the board states are stored in a stack
-    while len(working_queue) > 0:
-        max_queue_size = max(len(working_queue), max_queue_size)
-# the node from the queue being considered/checked
-        node_from_queue = min_heap_esque_queue.heappop(working_queue)
-        repeated_states[node_from_queue.board_to_tuple()] = "This can be anything"
-        if node_from_queue.solved(): # check if the current state of the board is the solution
-            while len(stack_to_print) > 0: # the stack of nodes for the traceback
-                print_puzzle(stack_to_print.pop())
-            print("Number of nodes expanded:", num_nodes_expanded)
-            print("Max queue size:", max_queue_size)
-            return node_from_queue
-        stack_to_print.append(node_from_queue.board)
-        
-accusantium = doloremque(laudantium)
-print(totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi)
-def de architecto beatae vitae dicta sunt explicabo.
-
-'''
 
 
 if __name__ == "__main__":
